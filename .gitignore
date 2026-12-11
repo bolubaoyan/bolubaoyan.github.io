@@ -25,6 +25,7 @@
 
 # 任意目录中的本地说明、系统文件、编辑器配置及临时文件不上传。
 *.md
+!/README.md
 .DS_Store
 ._*
 Thumbs.db
