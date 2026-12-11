@@ -34,8 +34,6 @@
     card.appendChild(cover);
     var copy = el('div', 'note-copy'); copy.appendChild(el('h2', '', note.title));
     if (typeof note.description === 'string' && note.description.trim()) copy.appendChild(el('p', '', note.description));
-    var meta = el('div', 'note-meta'); meta.appendChild(el('span', '', '博路保研'));
-    meta.appendChild(el('span', 'note-destination', '小红书笔记 ↗'));
-    copy.appendChild(meta); card.appendChild(copy); grid.appendChild(card);
+    card.appendChild(copy); grid.appendChild(card);
   });
 })();

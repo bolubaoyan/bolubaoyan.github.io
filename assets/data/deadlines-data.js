@@ -1,7 +1,7 @@
 /* 自动生成；请编辑 data/ 下的年度 CSV 并运行 更新DDL.command。 */
 window.BOLU_DDL = {
   "checked": "",
-  "count": 1089,
+  "count": 1095,
   "years": [
     "2027",
     "2026"
@@ -13,7 +13,7 @@ window.BOLU_DDL = {
     },
     {
       "file": "deadlines-2027.csv",
-      "rows": 0
+      "rows": 6
     }
   ],
   "records": [
@@ -18529,6 +18529,108 @@ window.BOLU_DDL = {
       "note": "",
       "checked": "",
       "search": "中国科学院大学 杭州高等研究院与宁波诺丁汉大学联培博士生项目"
+    },
+    {
+      "id": "ddl-2027-1v58awm-1",
+      "year": "2027",
+      "school": "清华大学",
+      "dept": "智能产业研究院",
+      "dateText": "暂无确切时间",
+      "precision": "unknown",
+      "deadline": "",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/3GhLmrT_JXWOXnkjZo5iVA",
+      "applyUrl": "",
+      "note": "冬令营，招满截止",
+      "checked": "",
+      "search": "清华大学 智能产业研究院"
+    },
+    {
+      "id": "ddl-2027-08ege3a-2",
+      "year": "2027",
+      "school": "中国科学院",
+      "dept": "广州健康院",
+      "dateText": "2026/12/21 0:00",
+      "precision": "exact",
+      "deadline": "2026-12-21T00:00:00+08:00",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/Hc6LBKtOsyVMviqimSr3Ug",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学院 广州健康院"
+    },
+    {
+      "id": "ddl-2027-0wmazc0-3",
+      "year": "2027",
+      "school": "中国科学技术大学",
+      "dept": "科学岛",
+      "dateText": "2027/1/12 0:00",
+      "precision": "exact",
+      "deadline": "2027-01-12T00:00:00+08:00",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/Bka3zDylQtTgQcPfgbIkdQ",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学技术大学 科学岛"
+    },
+    {
+      "id": "ddl-2027-0o71ujl-4",
+      "year": "2027",
+      "school": "中国科学院",
+      "dept": "长春光机所",
+      "dateText": "2027/1/1 0:00",
+      "precision": "exact",
+      "deadline": "2027-01-01T00:00:00+08:00",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/ujGNVG10iVU6jhnc4cGB_A",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学院 长春光机所"
+    },
+    {
+      "id": "ddl-2027-0vyh0st-5",
+      "year": "2027",
+      "school": "中国科学院",
+      "dept": "上海光机所",
+      "dateText": "2027/1/4 0:00",
+      "precision": "exact",
+      "deadline": "2027-01-04T00:00:00+08:00",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/gVHO69QcEsQVkcODfDu2lw",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学院 上海光机所"
+    },
+    {
+      "id": "ddl-2027-18u5dxy-6",
+      "year": "2027",
+      "school": "中国科学技术大学",
+      "dept": "环境科学与光电技术学院",
+      "dateText": "2027/1/12 0:00",
+      "precision": "exact",
+      "deadline": "2027-01-12T00:00:00+08:00",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://env.ustc.edu.cn/2026/1208/c9571a762000/page.htm",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学技术大学 环境科学与光电技术学院"
     }
   ]
 };

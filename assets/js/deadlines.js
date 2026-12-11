@@ -1,8 +1,8 @@
 /* CSV 数据只读展示；时间计算统一使用北京时间。 */
 (function (root) {
   'use strict';
-  // 默认展示的申请年份；以后切换到 2027，只需修改下一行。
-  var DEFAULT_YEAR = '2026';
+  // 默认展示的申请年份；本地更新脚本也使用此值。
+  var DEFAULT_YEAR = '2027';
   var DAY = 86400000;
   function beijingDay(now) { return new Date(now + 8 * 3600000).toISOString().slice(0, 10); }
   function validDate(value) {
@@ -73,7 +73,7 @@
     '华北电力大学(保定)':'华北电力大学','北京理工大学(珠海校区)':'北京理工大学',
     '中国石油大学(北京)克拉玛依校区':'中国石油大学(北京)'
   };
-  var api={state:state,compare:compare,matches:matches,cutoff:cutoff,beijingDay:beijingDay,schoolKey:schoolKey,schoolAliases:aliases,beijingClock:beijingClock,countdown:countdown};
+  var api={defaultYear:DEFAULT_YEAR,state:state,compare:compare,matches:matches,cutoff:cutoff,beijingDay:beijingDay,schoolKey:schoolKey,schoolAliases:aliases,beijingClock:beijingClock,countdown:countdown};
   if(typeof module !== 'undefined' && module.exports) module.exports=api;
   if(!root.document) return;
   var document=root.document, list=document.getElementById('deadline-list'), form=document.getElementById('deadline-filters');
