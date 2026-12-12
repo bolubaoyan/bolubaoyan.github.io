@@ -1,36 +1,64 @@
-/* 小红书笔记卡片：暖白底色、图片优先，保留站点深蓝强调色。 */
-.notes-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
-.notes-heading .text-link { flex-shrink:0; white-space:nowrap; }
-.notes-section { padding-top:30px; }
-.notes-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 24px; align-items:start; }
-.note-card { display:block; width:100%; min-width:0; margin:0; border:1px solid var(--line); border-radius:14px; background:white; overflow:hidden; text-decoration:none; color:var(--ink); transition:transform .18s,border-color .18s; }
-.note-card:hover { transform:translateY(-3px); border-color:#9baabb; text-decoration:none; }
-.note-card:focus-visible { outline:3px solid var(--blue); outline-offset:4px; }
-.note-cover { display:block; width:100%; height:auto; background:var(--soft); }
-.note-cover-fallback { display:flex; aspect-ratio:3/4; align-items:center; justify-content:center; padding:28px; color:var(--blue); font-size:24px; font-weight:650; background:#edf1f6; }
-.note-copy { padding:17px 18px 18px; }
-.note-copy h2 { font-size:17px; line-height:1.6; margin:0 0 8px; overflow-wrap:anywhere; }
-.note-copy p { color:var(--muted); font-size:14px; line-height:1.7; margin:0 0 18px; overflow-wrap:anywhere; }
-.notes-profile { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:0; margin-top:0; }
-.notes-account { display:inline-flex; align-items:center; gap:12px; flex-shrink:0; padding:8px 0; color:var(--ink); text-decoration:none; border-radius:6px; }
-.notes-account-avatar { display:block; flex-shrink:0; width:48px; height:48px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
-.notes-account-info { display:flex; flex-direction:column; gap:2px; }
-.notes-account-info strong { font-size:15px; line-height:1.5; font-weight:600; }
-.notes-account-info > span { font-size:12px; line-height:1.5; color:var(--muted); }
-.notes-account-arrow { color:var(--blue); font-size:18px; margin-left:4px; }
-.notes-account:hover { color:var(--blue); text-decoration:none; }
-.notes-account:focus-visible { outline:2px solid var(--blue); outline-offset:5px; }
-@media(max-width:960px) { .notes-grid { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; } .notes-profile { flex-wrap:wrap; gap:20px; } }
-@media(max-width:600px) {
- .notes-heading { align-items:flex-start; }
- .notes-heading .text-link { margin-top:16px; }
- .notes-grid { gap:16px 12px; }
- .note-card { border-radius:10px; }
- .note-copy { padding:12px 10px; }
- .note-copy h2 { font-size:15px; }
- .note-copy p { font-size:12px; margin-bottom:12px; }
- .notes-profile { display:block; }
- .notes-profile .notes-account { margin-top:0; }
+.notes-heading,.notes-account { display:flex; align-items:center }
+.notes-heading { justify-content:space-between; gap:18px }
+.notes-account { gap:12px; color:var(--ink); line-height:1.5; flex-shrink:0 }
+.notes-account img { width:48px; border-radius:50%; border:1px solid var(--line) }
+.notes-account strong { font-size:15px }
+.notes-account small { display:block; color:var(--muted); font-size:13px }
+.notes-account .arrow { color:var(--blue) }
+.notes-section { --peek:clamp(164px,19vw,248px); padding-block:24px 30px }
+.notes-account:hover { color:var(--blue) }
+
+.notes-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:24px; align-items:start }
+.notes-grid.masonry {
+  position:relative; grid-auto-rows:4px; align-content:start;
+  height:calc(var(--notes-edge) + var(--peek)); overflow:clip; overflow-clip-margin:6px;
 }
-@media(max-width:340px) { .notes-grid { grid-template-columns:1fr; } }
-@media(prefers-reduced-motion:reduce) { .note-card { transition:none; } .note-card:hover { transform:none; } }
+.note-card {
+  position:relative; container-type:inline-size; overflow:hidden; margin-bottom:24px;
+  color:#242925; background:#fff; border:1px solid #bdc7ce; border-radius:14px;
+  transition:border-color .18s,color .18s,opacity .32s,mask-position .4s ease-out;
+}
+.note-card .note-cover,.note-cover-fallback { width:100%; background:var(--soft) }
+/* 长图最多展示卡片宽度的 4/3，保留顶部标题和开头内容。 */
+.note-card .note-cover { max-height:calc(100cqw * 4 / 3); object-fit:cover; object-position:top }
+.note-cover-fallback { display:grid; place-items:center; aspect-ratio:4/3; color:var(--muted) }
+.note-card .note-copy { padding:18px 18px 24px }
+.note-copy h2 { font-size:17px; line-height:1.55; letter-spacing:0; font-weight:650; overflow-wrap:anywhere; text-wrap:balance }
+.note-copy p { color:var(--muted); font-size:14px; margin-top:6px }
+.note-card:is(:hover,:focus-visible) { border-color:#7891ab; color:var(--blue) }
+.pin-label { position:absolute; right:10px; top:10px }
+/* 遮罩上半段完全可见，下半段按各列露出的高度渐隐。展开时渐变向下移出。 */
+.note-preview,.note-card[inert] {
+  --fade:min(50%,calc(var(--peek) + var(--rise,0px)));
+  mask-image:linear-gradient(#000 50%,#000c calc(50% + var(--fade) * .26),#0002 calc(50% + var(--fade) * .72),transparent calc(50% + var(--fade) * .94));
+  mask-size:100% 200%;
+  mask-position:0 0;
+}
+.note-card[inert] { opacity:.8; pointer-events:none; mask-position:0 100% }
+.notes-grid:not(.masonry) .note-card[inert] { max-height:var(--peek) }
+.notes-actions { position:relative; text-align:center; overflow-anchor:none }
+.notes-grid:has([inert]) + .notes-actions {
+  margin-top:-80px; background:linear-gradient(transparent,var(--paper) 90%);
+}
+#notes-more { min-width:160px; gap:14px; margin:8px 0 10px; background:#fff }
+#notes-more:hover { background:#f1f5fa }
+#notes-more::after {
+  content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+@media (max-width:900px) {
+  .notes-grid { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px }
+  .note-card[inert] + .note-card[inert] + .note-card[inert] { display:none }
+}
+@media (max-width:760px) {
+  .notes-heading { flex-direction:column; align-items:flex-start; gap:12px; padding-bottom:20px }
+  .notes-account img { width:36px }
+  .notes-account small { display:inline; margin-left:7px }
+  .notes-account { gap:9px }
+  .notes-section { padding-block:16px 10px }
+  .notes-grid { column-gap:12px }
+  .note-card { margin-bottom:12px; border-radius:11px }
+  .note-card .note-copy { padding:10px 11px 14px }
+  .note-copy h2 { font-size:14px }
+  .pin-label { top:7px; right:7px; font-size:12px; padding:2px 8px }
+}

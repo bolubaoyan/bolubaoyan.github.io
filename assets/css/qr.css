@@ -1,0 +1,18 @@
+/* 微信咨询和招募登记共用同一套保存入口。 */
+.qr-save {
+  margin-top:12px; padding:9px 14px; gap:8px; font-size:14px;
+}
+.qr-save::before {
+  content:""; width:16px; height:16px;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23123f80' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4'/%3E%3C/svg%3E");
+}
+.qr-save + .qr-hint { display:none; margin-top:8px; color:var(--muted); font-size:14px }
+
+/* 鼠标不直接操作图片，触屏保留原生长按菜单。 */
+@media (pointer:fine) {
+  .qr-code { pointer-events:none; user-select:none }
+}
+@media (pointer:coarse) {
+  .qr-code { -webkit-touch-callout:default }
+  .qr-save + .qr-hint { display:block }
+}

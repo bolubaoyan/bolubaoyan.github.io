@@ -2,12 +2,32 @@
 (function () {
   'use strict';
   document.documentElement.classList.add('has-js');
+  // 保留各页原始标题，包括从后台标签页首次打开的情况。
+  var pageTitle = document.title;
+  function syncTabTitle() {
+    document.title = document.hidden ? '博路保研' : pageTitle;
+  }
+  document.addEventListener('visibilitychange', syncTabTitle);
+  if (document.hidden) syncTabTitle();
+
   // 静态托管使用目录 URL；file:// 预览补上实际入口文件。
   if (location.protocol === 'file:') {
     document.querySelectorAll('a[href]').forEach(function (a) {
       var u = new URL(a.getAttribute('href'), location.href);
       if (u.protocol === 'file:' && u.pathname.endsWith('/')) { u.pathname += 'index.html'; a.href = u.href; }
     });
+    // 本地文件间的下载可能被浏览器当成打开图片。仅在双击 HTML 预览时使用原图的数据地址。
+    var qrSave = document.querySelector('.qr-save[download]');
+    if (qrSave) {
+      var fileName = new URL(qrSave.href).pathname.split('/').pop();
+      var qrData = document.createElement('script');
+      qrSave.removeAttribute('href');
+      qrData.src = new URL('../data/qr-downloads.js', document.currentScript.src).href;
+      qrData.onload = function () {
+        if (window.BOLU_QR_DOWNLOADS[fileName]) qrSave.href = window.BOLU_QR_DOWNLOADS[fileName];
+      };
+      document.head.appendChild(qrData);
+    }
   } else if (/\/index\.html$/.test(location.pathname)) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
   }

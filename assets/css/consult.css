@@ -1,59 +1,84 @@
-/* 咨询页年份选择与经历输入框。 */
-.consult-field select { box-sizing:border-box; width:100%; min-height:46px; padding:10px 12px; border:1px solid #bec3b9; border-radius:3px; background:white; color:var(--ink); font:inherit; font-size:15px; line-height:1.65; }
-#consult-experience { box-sizing:border-box; line-height:25px; height:222px; min-height:222px; max-height:222px; padding:10px 12px; resize:none; overflow-y:auto; }
-
-/* 13 行正文，加上下内边距和边框；超出内容在框内滚动。 */
-.consult-preview #consult-template { box-sizing:border-box; line-height:24px; height:334px; min-height:334px; max-height:334px; padding:10px 12px; resize:none; overflow-y:auto; }
-
-/* 桌面端左侧填写，右侧复制并联系；窄屏按操作顺序排列。 */
-.contact-layout { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:48px; }
-.contact-layout > * { min-width:0; }
-.contact-aside { padding-left:32px; }
-.consult-output.template-box { margin:0; }
-.consult-output .consult-preview { margin-top:0; }
-.consult-output .consult-actions { gap:12px 20px; }
-#consult-status:empty { display:none; }
-.consult-wechat { display:grid; grid-template-columns:180px minmax(0,1fr); align-items:center; gap:24px; margin-top:28px; }
-.consult-wechat .qr-surface { width:100%; margin:0; padding:12px; }
-.consult-wechat-copy .eyebrow { margin-bottom:8px; }
-.consult-wechat-copy h2 { margin-bottom:16px; }
-.consult-wechat-copy .small { margin-top:12px; }
-@media (max-width:960px) {
-  .contact-layout { gap:28px; }
-  .contact-aside { padding-left:24px; }
-  .consult-output.template-box { padding:20px; }
-  .consult-wechat { grid-template-columns:140px minmax(0,1fr); gap:16px; }
+/* 咨询清单与微信预览 */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 84px);
 }
-@media (max-width:760px) {
-  .contact-layout { display:flex; flex-direction:column; gap:28px; }
-  .contact-copy { width:100%; border-top:0; padding-top:0; }
-  .contact-copy .template-box { margin-bottom:0; }
-  .contact-aside { width:100%; order:0; border:0; padding:0; }
-  .consult-wechat { grid-template-columns:160px minmax(0,1fr); }
+.contact-layout h2 { margin: 0 0 8px; }
+.contact-layout p { margin: 0; }
+.contact-copy { container-type: inline-size; }
+.consult-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 24px;
 }
-@media (max-width:380px) {
-  .consult-wechat { grid-template-columns:130px minmax(0,1fr); gap:14px; }
+/* 留足完整入学年份和下拉箭头的宽度。 */
+@container (min-width: 512px) {
+  .consult-fields { grid-template-columns: 1.2fr minmax(0, 1fr); }
 }
-
-/* 二维码保存入口与识别提示仅在手机布局显示。 */
-.consult-wechat-copy .consult-mobile-hint { display:none; }
-@media (max-width:760px) {
-  .consult-wechat-copy a.consult-mobile-hint { display:inline-block; }
-  .consult-wechat-copy p.consult-mobile-hint { display:block; }
+.consult-wide { grid-column: 1 / -1; }
+.consult-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 500;
 }
-
-/* 常见问题：标题在上，问答按行对齐。 */
-.consult-qa > h2 { margin-bottom:28px; }
-.consult-qa .faq summary { display:grid; grid-template-columns:24px minmax(0,1fr) 20px; gap:16px; padding:22px 0; }
-.consult-qa .qa-label { font:600 16px/1.85 var(--sans); color:var(--blue); }
-.consult-qa .qa-question { font-size:16px; font-weight:600; line-height:1.85; }
-.consult-qa .faq-body { display:grid; grid-template-columns:24px minmax(0,1fr); gap:16px; padding:0 36px 24px 0; }
-.consult-qa .faq-body .qa-label { color:var(--muted); }
-.consult-qa .faq-body p { margin:0; font-size:15px; line-height:1.85; }
-@media (max-width:760px) {
-  .consult-qa > h2 { margin-bottom:20px; }
-  .consult-qa .faq summary { gap:10px; padding:18px 0; }
-  .consult-qa .faq-body { gap:10px; padding-right:0; }
+.consult-field label span { font-size: 14px; font-weight: 400; color: var(--muted); }
+.consult-field :is(input, select, textarea),
+#consult-template {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #bbc3cd;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
 }
-
-.contact-copy > .template-box { margin-top:0; }
+.consult-field select {
+  appearance: none;
+  padding-right: 38px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23425163' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+@media (forced-colors: active) {
+  .consult-field select { appearance: auto; background-image: none; }
+}
+.contact-layout textarea { resize: vertical; }
+.consult-field textarea { min-height: 5em; }
+.consult-field ::placeholder { color: #697687; opacity: 1; }
+.contact-layout :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+#consult-template {
+  margin: 24px 0 18px;
+  padding: 16px 20px;
+  border: none;
+  background: var(--soft);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.consult-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+#consult-status:not(:empty) { margin-top: 12px; color: var(--blue); }
+.consult-wechat {
+  display: grid;
+  grid-template-columns: min(43%, 162px) 1fr;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+}
+#consult-output:not([hidden]) + .consult-wechat {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.consult-wechat img { width: 100%; }
+.consult-qa { display: grid; grid-template-columns: 1fr 2.5fr; gap: 24px; }
+@media (max-width: 760px) {
+  .contact-layout, .consult-qa { grid-template-columns: minmax(0, 1fr); }
+  .consult-qa { gap: 12px; }
+  .consult-fields { gap: 14px; }
+  #consult-template { padding: 12px; }
+}

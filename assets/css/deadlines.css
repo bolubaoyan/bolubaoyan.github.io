@@ -1,59 +1,226 @@
-/* DDL 信息强调，仅供 DDL 页面加载。 */
-.deadline-meta { font-size:16px; }
-#ddl-current-time { color:var(--ink); font-size:inherit; font-weight:750; font-variant-numeric:tabular-nums; }
-.deadline-record { border-left:4px solid transparent; }
-.deadline-summary h3 { font-weight:750; }
-.deadline-summary > div, .deadline-summary time, .deadline-summary .deadline-unknown { font-size:15px; font-weight:700; }
-.deadline-unknown { display:block; color:var(--ink); }
-.deadline-summary > div { min-width:0; overflow-wrap:anywhere; }
-.deadline-status { display:inline-block; padding:3px 9px; border-radius:3px; color:#174526; background:#e5f2e9; font-size:14px; font-weight:750; }
-.deadline-hint { font-weight:700; }
-.deadline-countdown { display:block; margin-top:7px; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
-.deadline-countdown[hidden] { display:none; }
-.deadline-notes { margin-top:4px; padding-top:0; border-top:0; font-size:12px; line-height:1.7; color:var(--muted); overflow-wrap:anywhere; }
-.deadline-notes p { margin:2px 0; }
-.deadline-record[data-tone=urgent] { border-left:4px solid #c51b23; background:#fff0f0; }
-.deadline-record[data-tone=urgent] .deadline-date, .deadline-record[data-tone=urgent] .deadline-hint { color:#a8111a; }
-.deadline-record[data-tone=urgent] .deadline-status { background:#b51620; color:white; }
-.deadline-record[data-tone=week] { border-left:4px solid #c78a00; background:#fff7d6; }
-.deadline-record[data-tone=week] .deadline-date, .deadline-record[data-tone=week] .deadline-hint { color:#785000; }
-.deadline-record[data-tone=week] .deadline-status { background:#f6c543; color:#493000; }
-.legend-urgent,.legend-week { padding:3px 9px; border-radius:3px; font-weight:750; }
-.legend-urgent { background:#b51620; color:white; }
-.legend-week { background:#f6c543; color:#493000; }
- .deadline-record[data-tone=closed] { background:#f3f3ef; }
-.deadline-record[data-tone=closed] h3, .deadline-record[data-tone=closed] time, .deadline-record[data-tone=closed] .deadline-unknown, .deadline-record[data-tone=closed] a { color:#646963; }
-.deadline-record[data-tone=closed] .school-badge { filter:grayscale(1); opacity:.75; }
-.deadline-record[data-tone=closed] .deadline-status { color:#555d56; background:#e4e7e1; }
-.legend-closed { color:#555d56; background:#e4e7e1; padding:3px 9px; border-radius:3px; font-weight:700; }
-.school-badge { box-sizing:border-box; flex-basis:54px; width:54px; height:54px; border:1px solid #c9cfc4; border-radius:5px; background:white; }
-.school-badge img { inset:3px; width:46px; height:46px; border-radius:2px; }
-.school-monogram { width:46px; height:46px; }
-@media(max-width:680px) {
- .school-badge { flex-basis:48px; width:48px; height:48px; }
- .school-badge img,.school-monogram { width:40px; height:40px; }
- .deadline-summary { grid-template-columns:minmax(0,1fr) auto; }
- .deadline-meta { line-height:1.8; }
- .deadline-countdown { font-size:12px; }
- .deadline-legend { gap:8px; }
+/* 保研 DDL 专用布局，表格与筛选控件共用官网字号、色彩和页面宽度。 */
+.wide-page .page-head { display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; padding-bottom:30px }
+.wide-page h1 { margin:0; font-size:clamp(27px,2.55vw,35px) }
+.deadline-section { padding-bottom:52px }
+.deadline-meta { color:var(--muted); font-size:16px; line-height:1.7 }
+#ddl-current-time { display:inline-block; font-size:19px; color:var(--blue); font-weight:600; white-space:nowrap }
+#ddl-current-time,.deadline-date { font-variant-numeric:tabular-nums }
+
+/* 检索 */
+.js-only { display:none }
+.has-js .deadline-filters {
+  display:grid; align-items:end; gap:18px; padding-block:24px;
+  grid-template-columns:minmax(200px,1.9fr) minmax(246px,1.25fr) repeat(2,minmax(132px,1fr)) auto;
+  border-block:1px solid var(--line);
 }
-
-/* 学校与备注左对齐，其余三列居中。 */
-.deadline-head, .deadline-summary { align-items:center; text-align:center; }
-.deadline-record .deadline-summary > div { text-align:center; }
-.deadline-record .deadline-summary > .deadline-school { justify-content:flex-start; align-items:center; text-align:left; }
-.deadline-head > span:first-child { text-align:left; }
-.deadline-school-copy { min-width:0; flex:1; }
-.deadline-record .deadline-school h3 { margin:0; padding-top:0; }
-.deadline-notes { text-align:left; font-weight:400; }
-
-.has-js .deadline-filters { grid-template-columns:minmax(180px,1.6fr) minmax(250px,1.4fr) repeat(2,minmax(125px,1fr)) auto; }
-@media(max-width:960px) {
- .has-js .deadline-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
- .deadline-filters .search-field { grid-column:1/-1; }
+.deadline-filters label { display:block; font-weight:500; margin-bottom:7px; font-size:15px }
+.deadline-filters :is(input,select,.button) { width:100%; min-width:0; height:46px; border-radius:5px }
+.deadline-filters :is(input,select) { display:block; background:white; border:1px solid #bbc3cd; padding:8px 12px; font-size:15px; line-height:1.5 }
+.deadline-filters :is(input,select):focus-visible { outline:2px solid var(--blue); outline-offset:2px }
+.deadline-filters input[type=search] {
+  padding-left:40px;
+  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='%235d6979' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E") no-repeat left 13px center;
 }
+.deadline-filters input::placeholder { color:#697687 }
+.deadline-filters select {
+  appearance:none; padding-right:36px;
+  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23425163' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+.deadline-filters .button { padding:8px 20px }
+.deadline-toolbar,.deadline-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+.deadline-toolbar { padding-block:24px 16px }
+.deadline-legend { display:flex; align-items:center; gap:12px; margin:0 0 0 auto; flex-wrap:wrap }
+.deadline-legend span,.deadline-status,.ddl-view button { font-size:13px; line-height:1.65; border-radius:4px; font-weight:550 }
+.deadline-legend span,.deadline-status { display:inline-block; padding:3px 10px }
 
-/* 手机窄屏下年份独占一行，保留完整入学年份说明。 */
-@media(max-width:600px) {
- .deadline-filters > div:nth-child(2) { grid-column:1/-1; }
+/* 列表与日历使用同一组筛选条件。 */
+.deadline-section svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.ddl-view { display:flex; margin-right:6px; padding:2px; gap:2px; border:1px solid #d9dfe5; border-radius:7px; background:#eff2f5 }
+.ddl-view button { position:relative; display:flex; align-items:center; justify-content:center; gap:4px; padding-inline:9px; color:var(--muted); white-space:nowrap }
+.ddl-view svg { width:15px; height:15px }
+.ddl-view button:hover { color:var(--blue) }
+.ddl-view [aria-pressed=true] { color:var(--blue); background:#fff; box-shadow:0 1px 3px #14284424 }
+@media (pointer:coarse) {
+  /* 触屏上扩展点击范围，保持与状态标签相同的视觉高度。 */
+  .ddl-view button::after { content:""; position:absolute; inset:-10px 0 }
+}
+#ddl-calendar { --rule:#e1e5e9; background:#fff; border:1px solid #d6dce2; border-radius:14px; overflow:hidden }
+.ddl-calendar-head,.ddl-details-head { display:flex; align-items:center; gap:4px; padding:12px 16px 12px 22px; background:#f2f4f6; border-bottom:1px solid var(--rule) }
+#ddl-month-title { font-size:21px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap }
+#ddl-details-count { font-size:14px; color:var(--muted); margin-left:10px; white-space:nowrap }
+.ddl-calendar-head button,#ddl-close { display:grid; place-items:center; flex:none; width:38px; height:38px; border-radius:7px }
+.ddl-calendar-head button:hover,#ddl-close:hover { background:#e0e7ef; color:var(--blue) }
+#ddl-today { margin-left:auto; width:60px; font-size:15px; font-weight:500 }
+.ddl-weekdays,#ddl-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)) }
+.ddl-weekdays { text-align:center; font-size:14px; line-height:40px; color:var(--muted) }
+#ddl-days { font-variant-numeric:tabular-nums }
+.ddl-day { min-height:clamp(106px,9.4vw,124px); padding:8px; border-top:1px solid var(--rule); color:#526072; font-size:15px }
+.ddl-day:not(:nth-child(7n+1)) { border-left:1px solid var(--rule) }
+.ddl-day.is-outside { background:#fbfcfd; color:#99a2ae }
+.ddl-day[aria-current=date] { background:#f4f8fd }
+.ddl-day-number { display:grid; place-items:center; width:27px; height:27px; line-height:1; border-radius:50% }
+.ddl-day[aria-current=date] .ddl-day-number { background:var(--blue); color:white; font-weight:600 }
+.ddl-day-open { display:flex; align-items:center; border-radius:14px; font-weight:600 }
+.ddl-day-open:hover { background:#e6ecf4; color:var(--blue) }
+.ddl-more { align-self:flex-end; margin:0 5px 2px -2px; font-size:11px; line-height:1.15; color:var(--blue) }
+.ddl-day[aria-current=date] .ddl-more { margin-left:3px }
+.ddl-day-count { display:none }
+.ddl-event { display:block; width:100%; text-align:left; font-size:13px; font-weight:500; line-height:25px; padding:0 8px; margin-top:4px; border-radius:6px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.ddl-event::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:currentColor; margin:0 7px 2px 0 }
+.ddl-event-dept { display:block; overflow:hidden; text-overflow:ellipsis; margin:-3px 0 4px 13px; font-size:12px; font-weight:400; line-height:16px }
+.ddl-event:hover { box-shadow:inset 0 0 0 1px currentColor }
+
+/* 日历详情只展示截止时间、倒计时与通知网址。 */
+html:has(#ddl-details[open]) { overflow:hidden }
+#ddl-details { width:min(590px,100% - 32px); max-width:none; max-height:85vh; max-height:85dvh; padding:0; color:var(--ink); border:0; border-radius:14px; box-shadow:0 18px 65px #14284433 }
+#ddl-details[open] { display:flex; flex-direction:column }
+#ddl-details::backdrop { background:rgba(16,30,49,.35) }
+.ddl-details-head { padding:16px 18px 16px 24px; background:white; border-bottom:1px solid var(--line) }
+.ddl-details-head h2 { font-size:19px; line-height:1.55; letter-spacing:0; overflow-wrap:anywhere }
+#ddl-close { margin-left:auto; color:var(--body) }
+#ddl-close svg { width:21px; height:21px }
+#ddl-details-list { overflow:auto; overscroll-behavior:contain; padding-inline:24px }
+#ddl-details-list article { padding-block:20px }
+#ddl-details-list article+article { border-top:1px solid var(--line) }
+#ddl-details-list h3 { font-size:17px; margin-bottom:12px; overflow-wrap:anywhere }
+#ddl-details-list dl { display:grid; grid-template-columns:5em minmax(0,1fr); gap:10px 8px; line-height:1.65; font-size:15px; font-variant-numeric:tabular-nums }
+#ddl-details-list dt { color:var(--muted) }
+#ddl-details-list dd { overflow-wrap:anywhere; font-weight:500 }
+#ddl-details-list a { font-weight:400; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#aebed2 }
+#ddl-details-list a:hover { text-decoration-color:currentColor }
+
+/* 表头与条目保持同一列宽 */
+.deadline-table { border-block:1px solid var(--line) }
+.deadline-head,.deadline-summary {
+  display:grid; gap:16px; align-items:center; text-align:center;
+  grid-template-columns:minmax(0,1fr) minmax(210px,24%) 11% 12%;
+}
+.deadline-head {
+  padding:14px 18px 14px 21px; position:sticky; top:83px; z-index:5;
+  background:#eef1f4; color:var(--body); font-size:14px; font-weight:550;
+}
+.deadline-record { padding:19px 18px; border-top:1px solid var(--line); border-left:3px solid transparent; background:white }
+.deadline-summary>div { min-width:0; overflow-wrap:anywhere; font-size:15px }
+.deadline-head>span:first-child,.deadline-school { text-align:left }
+.deadline-school { display:flex; gap:16px; align-items:center }
+.deadline-school-copy { flex:1; min-width:0 }
+.deadline-school h3 { font-size:17px; font-weight:600; line-height:1.6 }
+.deadline-notes p { margin-top:3px; font-size:13px; color:var(--muted); line-height:1.6 }
+.deadline-notes a { font-weight:500 }
+.deadline-notes a:hover { text-decoration:underline; text-underline-offset:4px }
+.deadline-go {
+  position:relative; display:inline-flex; align-items:center; justify-content:center; vertical-align:middle;
+  width:58px; min-height:30px; border:1px solid #8ba5c6; border-radius:6px;
+  background:white; color:var(--blue); font-size:14px; line-height:1.4; font-weight:600;
+}
+.deadline-go:is(:hover,:focus-visible,:active) { background:var(--blue); color:white; border-color:var(--blue) }
+.ddl-go-particle {
+  position:absolute; width:4px; height:4px; margin:-2px;
+  background:#4276b7; border-radius:50%; pointer-events:none;
+}
+.ddl-go-particle:nth-child(even) { background:var(--gold) }
+.ddl-go-particle:nth-child(4n+2) {
+  width:8px; height:8px; margin:-4px;
+  clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);
+}
+.school-badge { display:grid; place-items:center; position:relative; width:48px; height:48px; flex:none; background:white; border-radius:5px }
+.school-badge img { position:absolute; width:100%; height:100%; object-fit:contain; background:white }
+.school-monogram { display:grid; place-items:center; width:100%; height:100%; background:var(--soft); color:var(--blue); font-size:14px; border-radius:4px }
+.deadline-date { font-weight:600 }
+.deadline-countdown { display:block; margin-top:3px; font-size:13px; font-weight:500 }
+.deadline-status,.ddl-event,.ddl-day-count { color:#19603f; background:#e4f3ea }
+.ddl-remaining { color:#19603f }
+.ddl-remaining[data-tone=urgent] { color:#a42329 }
+.ddl-remaining[data-tone=week] { color:#845313 }
+.ddl-remaining[data-tone=closed] { color:#515c67 }
+.deadline-record[data-tone=urgent] { border-left-color:#b62b37; background:#fff6f5 }
+.deadline-record[data-tone=urgent] .deadline-date { color:#a42329 }
+.legend-urgent,.deadline-record[data-tone=urgent] .deadline-status,:is(.ddl-event,.ddl-day-count)[data-tone=urgent] { color:#fff; background:#b62b37 }
+.deadline-record[data-tone=week] { border-left-color:#d49b2e; background:#fffaf0 }
+.deadline-record[data-tone=week] .deadline-date { color:#845313 }
+.legend-week,.deadline-record[data-tone=week] .deadline-status,:is(.ddl-event,.ddl-day-count)[data-tone=week] { color:#543807; background:#f9d682 }
+.deadline-record[data-tone=closed] { background:#f6f6f4 }
+.deadline-record[data-tone=closed] :is(h3,.deadline-date,.deadline-notes a) { color:#626c76 }
+.deadline-record[data-tone=closed] .school-badge { filter:grayscale(1); opacity:.75 }
+.legend-closed,.deadline-record[data-tone=closed] .deadline-status,:is(.ddl-event,.ddl-day-count)[data-tone=closed] { color:#515c67; background:#e4e8eb }
+.deadline-bottom { margin-top:26px }
+.deadline-empty { padding:54px 12px; text-align:center }
+.deadline-empty h2 { font-size:20px; margin-bottom:8px }
+.deadline-empty p { font-size:15px; color:var(--muted) }
+.has-js #ddl-clear { display:inline-flex; margin-top:12px }
+@media (max-width:960px) {
+  .wide-page .page-head { padding-block:36px 22px; gap:8px }
+  .has-js .deadline-filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+  .deadline-filters .search-field { grid-column:1/-1 }
+  .deadline-head { top:73px }
+  .deadline-head,.deadline-summary { gap:10px; grid-template-columns:minmax(0,1fr) 186px 72px 86px }
+  .deadline-school { gap:11px }
+  .deadline-school h3 { font-size:16px }
+  .school-badge { width:42px; height:42px }
+  .ddl-day { padding:6px 4px }
+  .ddl-event { padding-inline:5px; font-size:12px }
+  .ddl-event::before { margin-right:4px; width:5px; height:5px }
+  .ddl-event-dept { margin-left:9px }
+}
+@media (max-width:760px) {
+  .wide-page h1 { font-size:clamp(20px,6vw,27px) }
+  .wide-page .page-head { padding-block:30px 20px }
+  .deadline-meta { font-size:clamp(14px,3.9vw,15px) }
+  #ddl-current-time { font-size:clamp(16px,4.4vw,17px) }
+  .has-js .deadline-filters { gap:14px 12px; padding-block:18px }
+  .deadline-filters label { margin-bottom:5px; font-size:14px }
+  .deadline-filters :is(input,select) { font-size:16px }
+  .deadline-toolbar { padding-block:18px 14px; gap:12px 5px }
+  .ddl-view { margin-right:0 }
+  .ddl-view button { padding-inline:7px; font-size:12px }
+  .ddl-view svg { width:14px; height:14px }
+  .ddl-calendar-head { padding:8px 9px 8px 14px; gap:1px }
+  #ddl-month-title { font-size:17px }
+  .ddl-calendar-head button { width:36px; height:40px }
+  #ddl-today { width:48px; font-size:14px }
+  .ddl-weekdays { font-size:13px; line-height:34px }
+  .ddl-day { padding:0; min-height:65px; font-size:14px }
+  .ddl-day-number { margin:6px auto 0; width:25px; height:25px }
+  .ddl-day-open { width:100%; height:100%; border-radius:0; flex-direction:column; gap:4px }
+  .ddl-day-open:focus-visible { outline-offset:-3px }
+  .ddl-day-count { display:block; font-size:12px; font-weight:550; padding:0 5px; line-height:20px; border-radius:5px; white-space:nowrap }
+  .ddl-event,.ddl-more { display:none }
+  .ddl-details-head { padding:12px 10px 12px 18px }
+  .ddl-details-head h2 { font-size:17px }
+  #ddl-details-list { padding-inline:18px }
+  #ddl-details-list dl { grid-template-columns:4.5em minmax(0,1fr); font-size:14px }
+  #ddl-details-list h3 { font-size:16px }
+  .deadline-legend { gap:8px }
+  .deadline-legend span,.deadline-status { padding:3px 8px; font-size:12px }
+  .deadline-head { display:none }
+  .deadline-record:first-child { border-top:0 }
+  .deadline-record { padding:17px 12px }
+  .deadline-summary { grid-template-columns:1fr auto; gap:10px 6px }
+  .deadline-school { grid-column:1/-1 }
+  .deadline-summary .deadline-date { grid-column:1; grid-row:2/4; text-align:left; font-size:14px }
+  .deadline-countdown { font-size:12px }
+  .deadline-summary>div:nth-child(n+3) { grid-column:2; text-align:right; font-size:14px }
+  .deadline-summary>div:last-child { margin-top:-5px }
+  .deadline-go { width:52px; min-height:32px }
+  .deadline-section { padding-bottom:32px }
+  .deadline-bottom { margin-top:18px }
+}
+@media (max-width:600px) {
+  .deadline-filters>div:nth-child(2),.deadline-filters .button { grid-column:1/-1 }
+  .deadline-legend { margin-left:0 }
+}
+@media (max-width:380px) {
+  .ddl-day-count { font-size:11px; padding-inline:3px }
+  .deadline-filters select { padding-inline:9px 27px; background-position:right 10px center }
+  .deadline-legend { gap:6px }
+  .deadline-legend span { padding-inline:6px }
+  .deadline-record { padding-inline:9px }
+}
+@media (forced-colors:active) {
+  .deadline-filters select { appearance:auto; background-image:none }
+}
+@media print {
+  .has-js .deadline-filters,.deadline-bottom,.ddl-view,.ddl-calendar-head button { display:none }
+  .deadline-head { position:static }
+  .deadline-record { break-inside:avoid }
 }
