@@ -1,7 +1,7 @@
 /* 自动生成；请编辑 data/ 下的年度 CSV 并运行 更新DDL.command。 */
 window.BOLU_DDL = {
   "checked": "",
-  "count": 1095,
+  "count": 1096,
   "years": [
     "2027",
     "2026"
@@ -13,7 +13,7 @@ window.BOLU_DDL = {
     },
     {
       "file": "deadlines-2027.csv",
-      "rows": 6
+      "rows": 7
     }
   ],
   "records": [
@@ -18548,13 +18548,13 @@ window.BOLU_DDL = {
       "search": "清华大学 智能产业研究院"
     },
     {
-      "id": "ddl-2027-08ege3a-2",
+      "id": "ddl-2027-0zgxeu6-2",
       "year": "2027",
       "school": "中国科学院",
       "dept": "广州健康院",
-      "dateText": "2026/12/21 0:00",
-      "precision": "exact",
-      "deadline": "2026-12-21T00:00:00+08:00",
+      "dateText": "2026/12/20",
+      "precision": "date",
+      "deadline": "2026-12-20",
       "start": "",
       "openConfirmed": "false",
       "validity": "normal",
@@ -18565,13 +18565,13 @@ window.BOLU_DDL = {
       "search": "中国科学院 广州健康院"
     },
     {
-      "id": "ddl-2027-0wmazc0-3",
+      "id": "ddl-2027-1jvkxmw-3",
       "year": "2027",
       "school": "中国科学技术大学",
       "dept": "科学岛",
-      "dateText": "2027/1/12 0:00",
-      "precision": "exact",
-      "deadline": "2027-01-12T00:00:00+08:00",
+      "dateText": "2027/1/11",
+      "precision": "date",
+      "deadline": "2027-01-11",
       "start": "",
       "openConfirmed": "false",
       "validity": "normal",
@@ -18582,13 +18582,13 @@ window.BOLU_DDL = {
       "search": "中国科学技术大学 科学岛"
     },
     {
-      "id": "ddl-2027-0o71ujl-4",
+      "id": "ddl-2027-0j4fnv9-4",
       "year": "2027",
       "school": "中国科学院",
       "dept": "长春光机所",
-      "dateText": "2027/1/1 0:00",
-      "precision": "exact",
-      "deadline": "2027-01-01T00:00:00+08:00",
+      "dateText": "2027/12/31",
+      "precision": "date",
+      "deadline": "2027-12-31",
       "start": "",
       "openConfirmed": "false",
       "validity": "normal",
@@ -18599,13 +18599,13 @@ window.BOLU_DDL = {
       "search": "中国科学院 长春光机所"
     },
     {
-      "id": "ddl-2027-0vyh0st-5",
+      "id": "ddl-2027-0nd52gl-5",
       "year": "2027",
       "school": "中国科学院",
       "dept": "上海光机所",
-      "dateText": "2027/1/4 0:00",
-      "precision": "exact",
-      "deadline": "2027-01-04T00:00:00+08:00",
+      "dateText": "2027/1/3",
+      "precision": "date",
+      "deadline": "2027-01-03",
       "start": "",
       "openConfirmed": "false",
       "validity": "normal",
@@ -18616,13 +18616,13 @@ window.BOLU_DDL = {
       "search": "中国科学院 上海光机所"
     },
     {
-      "id": "ddl-2027-18u5dxy-6",
+      "id": "ddl-2027-0njpy7y-6",
       "year": "2027",
       "school": "中国科学技术大学",
       "dept": "环境科学与光电技术学院",
-      "dateText": "2027/1/12 0:00",
-      "precision": "exact",
-      "deadline": "2027-01-12T00:00:00+08:00",
+      "dateText": "2027/1/11",
+      "precision": "date",
+      "deadline": "2027-01-11",
       "start": "",
       "openConfirmed": "false",
       "validity": "normal",
@@ -18631,6 +18631,23 @@ window.BOLU_DDL = {
       "note": "冬令营",
       "checked": "",
       "search": "中国科学技术大学 环境科学与光电技术学院"
+    },
+    {
+      "id": "ddl-2027-19a6pmg-7",
+      "year": "2027",
+      "school": "北京大学",
+      "dept": "智能科学学院（深圳）",
+      "dateText": "2027/1/3",
+      "precision": "date",
+      "deadline": "2027-01-03",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://ai4s.pkusz.edu.cn/info/1007/1496.htm",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "北京大学 智能科学学院（深圳）"
     }
   ]
 };
