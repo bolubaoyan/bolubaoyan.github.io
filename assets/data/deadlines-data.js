@@ -1,7 +1,7 @@
 /* 自动生成；请编辑 data/ 下的年度 CSV 并运行 更新DDL.command。 */
 window.BOLU_DDL = {
   "checked": "",
-  "count": 1096,
+  "count": 1101,
   "years": [
     "2027",
     "2026"
@@ -13,7 +13,7 @@ window.BOLU_DDL = {
     },
     {
       "file": "deadlines-2027.csv",
-      "rows": 7
+      "rows": 12
     }
   ],
   "records": [
@@ -18648,6 +18648,91 @@ window.BOLU_DDL = {
       "note": "冬令营",
       "checked": "",
       "search": "北京大学 智能科学学院（深圳）"
+    },
+    {
+      "id": "ddl-2027-0nvukf7-8",
+      "year": "2027",
+      "school": "清华大学",
+      "dept": "天文系",
+      "dateText": "2026/12/30 9:00",
+      "precision": "exact",
+      "deadline": "2026-12-30T09:00:00+08:00",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/i0tG3qGQ_rOyRJ-lTErXOw",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "清华大学 天文系"
+    },
+    {
+      "id": "ddl-2027-0bhqkvm-9",
+      "year": "2027",
+      "school": "上海创智学院",
+      "dept": "",
+      "dateText": "2026/12/28",
+      "precision": "date",
+      "deadline": "2026-12-28",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/RknnQgaIq-aLK2YYTRgLug",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "上海创智学院"
+    },
+    {
+      "id": "ddl-2027-0lbec9o-10",
+      "year": "2027",
+      "school": "中国科学院",
+      "dept": "沈阳自动化研究所",
+      "dateText": "2027/1/4",
+      "precision": "date",
+      "deadline": "2027-01-04",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/vXcRTyzpmDrn0SWT2leUvw",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学院 沈阳自动化研究所"
+    },
+    {
+      "id": "ddl-2027-17860p4-11",
+      "year": "2027",
+      "school": "中国科学院",
+      "dept": "上海应用物理研究所",
+      "dateText": "2027/1/3",
+      "precision": "date",
+      "deadline": "2027-01-03",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/wmbd3e5C7u5GjWSBDdSbdA",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学院 上海应用物理研究所"
+    },
+    {
+      "id": "ddl-2027-1ys8cp3-12",
+      "year": "2027",
+      "school": "中国科学院",
+      "dept": "精密测量院",
+      "dateText": "2027/1/10",
+      "precision": "date",
+      "deadline": "2027-01-10",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/X66sSB6YCoyDzarGXb3klw",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学院 精密测量院"
     }
   ]
 };
