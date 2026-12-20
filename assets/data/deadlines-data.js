@@ -1,7 +1,7 @@
 /* 自动生成；请编辑 data/ 下的年度 CSV 并运行 更新DDL.command。 */
 window.BOLU_DDL = {
   "checked": "",
-  "count": 1101,
+  "count": 1102,
   "years": [
     "2027",
     "2026"
@@ -13,7 +13,7 @@ window.BOLU_DDL = {
     },
     {
       "file": "deadlines-2027.csv",
-      "rows": 12
+      "rows": 13
     }
   ],
   "records": [
@@ -18733,6 +18733,23 @@ window.BOLU_DDL = {
       "note": "冬令营",
       "checked": "",
       "search": "中国科学院 精密测量院"
+    },
+    {
+      "id": "ddl-2027-16zwkk1-13",
+      "year": "2027",
+      "school": "中国科学院",
+      "dept": "空天信息创新研究院",
+      "dateText": "2027/1/13",
+      "precision": "date",
+      "deadline": "2027-01-13",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI5MTY0MzcwNw==&mid=2247499582&idx=1&sn=c9eb3d008bc2c3c141392602a3599060&chksm=ed1f8e7d428a30aeb30a3ea3c42be767f18c86758c0245b80c7530f5c3a34c968792b04217a0&scene=27",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学院 空天信息创新研究院"
     }
   ]
 };
