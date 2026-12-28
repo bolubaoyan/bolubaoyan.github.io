@@ -1,7 +1,7 @@
 /* 自动生成；请编辑 data/ 下的年度 CSV 并运行 更新DDL.command。 */
 window.BOLU_DDL = {
   "checked": "",
-  "count": 1102,
+  "count": 1104,
   "years": [
     "2027",
     "2026"
@@ -13,7 +13,7 @@ window.BOLU_DDL = {
     },
     {
       "file": "deadlines-2027.csv",
-      "rows": 13
+      "rows": 15
     }
   ],
   "records": [
@@ -18750,6 +18750,40 @@ window.BOLU_DDL = {
       "note": "冬令营",
       "checked": "",
       "search": "中国科学院 空天信息创新研究院"
+    },
+    {
+      "id": "ddl-2027-0bwbau2-14",
+      "year": "2027",
+      "school": "中国科学院",
+      "dept": "高能物理研究所",
+      "dateText": "2027/1/20",
+      "precision": "date",
+      "deadline": "2027-01-20",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://ihep.cas.cn/edu/bks/kfr/202612/t20261221_8327644.html",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学院 高能物理研究所"
+    },
+    {
+      "id": "ddl-2027-1ujvlrb-15",
+      "year": "2027",
+      "school": "中国科学院",
+      "dept": "近代物理研究所",
+      "dateText": "2027/1/12",
+      "precision": "date",
+      "deadline": "2027-01-12",
+      "start": "",
+      "openConfirmed": "false",
+      "validity": "normal",
+      "url": "https://mp.weixin.qq.com/s/CM2MxLKHB_TKdZKaks02zQ",
+      "applyUrl": "",
+      "note": "冬令营",
+      "checked": "",
+      "search": "中国科学院 近代物理研究所"
     }
   ]
 };
