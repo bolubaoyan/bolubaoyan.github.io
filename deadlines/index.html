@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="../assets/css/style.css?v=fb7232a0da4f"><script src="../assets/js/main.js?v=c0a3179aa9ba" defer></script>
 <!-- 清单数据在 assets/data/deadlines-data.js，由 tools/build-deadlines.mjs 汇总 data/ 第一层所有 CSV 生成。
      数据更新后需上传此文件；看到旧内容时可强制刷新，实际生效还取决于站点部署与缓存。 -->
-<script src="../assets/data/deadlines-data.js?v=b28b7be0d648" defer></script><script src="../assets/data/school-logos.js?v=b360bb47925d" defer></script><script src="../assets/js/deadlines.js?v=4f000428a8a1" defer></script>
-<link rel="stylesheet" href="../assets/css/deadlines.css?v=c9135b2a325d">
+<script src="../assets/data/deadlines-data.js?v=b28b7be0d648" defer></script><script src="../assets/data/school-logos.js?v=b360bb47925d" defer></script><script src="../assets/js/deadlines.js?v=12807c81c7b4" defer></script>
+<link rel="stylesheet" href="../assets/css/deadlines.css?v=a64e88176473">
 </head><body>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="wrap header-inner">
@@ -17,7 +17,7 @@
 <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="切换导航菜单"><span aria-hidden="true"></span></button>
 <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="../">首页</a><a href="../services/">辅导服务</a><a href="../cases/">学员案例</a><a href="../deadlines/" aria-current="page">保研 DDL</a><a href="../guide/">保研指南</a><a href="../about/">关于我们</a><a class="mobile-only" href="../join/">加入我们</a><a class="nav-contact" href="../contact/">咨询规划 <span aria-hidden="true">↗</span></a></nav>
 </div></header>
-<main id="main" class="wide-page"><div class="wrap page-head"><h1>夏令营与预推免报名截止时间</h1><div class="deadline-meta"><span>北京时间（UTC+8）：<time id="ddl-current-time" aria-label="当前北京时间">正在获取当前时间</time></span></div></div><section class="wrap deadline-section"><form class="deadline-filters js-only" id="deadline-filters" role="search"><div class="search-field"><label for="ddl-search">学校、学院或项目</label><input type="search" id="ddl-search" placeholder="输入名称或简称" autocomplete="off"></div><div><label for="ddl-year">申请年份</label><select id="ddl-year"></select></div><div><label for="ddl-status">报名状态</label><select id="ddl-status"><option value="all">全部</option><option value="open">报名中</option><option value="within3">3 天内截止</option><option value="within7">7 天内截止</option><option value="closed">已截止</option></select></div><div><label for="ddl-sort" id="ddl-sort-label">时间排序</label><select id="ddl-sort"><option value="asc">时间正序</option><option value="desc">时间倒序</option></select></div><button class="button secondary" type="reset">重置</button></form>
+<main id="main" class="wide-page"><div class="wrap page-head"><h1>夏令营与预推免报名截止时间</h1><div class="deadline-meta"><span>北京时间（UTC+8）：<time id="ddl-current-time" aria-label="当前北京时间">正在获取当前时间</time></span></div></div><section class="wrap deadline-section"><form class="deadline-filters js-only" id="deadline-filters" role="search"><div class="search-field"><label for="ddl-search">学校、学院或项目</label><input type="search" id="ddl-search" placeholder="输入名称或简称" autocomplete="off"></div><div><label for="ddl-year">申请年份</label><select id="ddl-year"></select></div><div><label for="ddl-status">报名状态</label><select id="ddl-status"><option value="all">全部</option><option value="open">报名中</option><option value="within3">3 天内截止</option><option value="within7">7 天内截止</option><option value="closed">已截止</option></select></div><button class="button secondary" type="reset">重置</button></form>
 <div class="deadline-toolbar">
   <div class="ddl-view" role="group" aria-label="显示方式" hidden>
     <button id="ddl-view-list" type="button" aria-controls="ddl-table" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>列表</button>
@@ -25,10 +25,23 @@
   </div>
   <p class="deadline-legend"><span class="legend-urgent">3 天内截止</span><span class="legend-week">7 天内截止</span><span class="legend-closed">已截止</span></p>
 </div>
-<div class="deadline-table" id="ddl-table">
+<div class="deadline-table" id="ddl-table" role="region" aria-label="报名截止列表" tabindex="-1">
   <div class="deadline-head" aria-hidden="true"><span>学校 - 学院/项目</span><span>报名截止时间（UTC+8）</span><span>状态</span><span>通知原文</span></div>
   <div id="deadline-list"></div>
 </div>
+<nav class="ddl-pagination" id="ddl-pagination" aria-label="报名截止列表分页" hidden>
+  <span id="ddl-page-summary" aria-live="polite" aria-atomic="true"></span>
+  <div class="ddl-page-controls">
+    <button type="button" id="ddl-page-prev" aria-controls="deadline-list" aria-label="上一页"><span>上一页</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div id="ddl-page-numbers" role="group" aria-label="快捷页码"></div>
+    <button type="button" id="ddl-page-next" aria-controls="deadline-list" aria-label="下一页"><span>下一页</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <form id="ddl-page-jump" aria-label="按页码跳转">
+    <input id="ddl-page" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" aria-label="跳转页码" aria-controls="deadline-list">
+    <span>/ <span id="ddl-page-count"></span> 页</span>
+    <button type="submit" aria-controls="deadline-list">跳转</button>
+  </form>
+</nav>
 <section id="ddl-calendar" aria-label="报名截止日历" hidden>
   <div class="ddl-calendar-head">
     <h2 id="ddl-month-title" aria-live="polite"></h2>

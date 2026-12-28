@@ -3,6 +3,7 @@
   'use strict';
   // 默认展示的申请年份；本地更新脚本也使用此值。
   var DEFAULT_YEAR = '2027';
+  var PAGE_SIZE = 10;
   var DAY = 86400000;
   function beijingDay(now) { return new Date(now + 8 * 3600000).toISOString().slice(0, 10); }
   function validDate(value) {
@@ -32,14 +33,17 @@
   function calendarDays(month) {
     var first=new Date(month+'-01T00:00:00Z');
     var monday=first.getTime() - ((first.getUTCDay()+6)%7)*DAY;
-    return Array.from({length:42},function(_,i){return new Date(monday+i*DAY).toISOString().slice(0,10);});
+    // 从月初所在周的周一排到月末所在周的周日，仅补齐首尾两周。
+    var nextMonth=Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,1);
+    var weeks=Math.ceil((nextMonth-monday)/(7*DAY));
+    return Array.from({length:weeks*7},function(_,i){return new Date(monday+i*DAY).toISOString().slice(0,10);});
   }
   function preferredMonth(months,current) {
     var sorted=months.slice().sort();
     return sorted.find(function(month){return month>=current;}) || sorted[sorted.length-1] || current;
   }
   // 按实际截止时刻分组。只有同一时刻的条目放不下时才抽取，不改变全天明细顺序。
-  function calendarPreview(entries,order,random) {
+  function calendarPreview(entries,random) {
     random=random || Math.random;
     var groups=new Map(),preview=[];
     entries.forEach(function(item){
@@ -48,7 +52,7 @@
       if(!groups.has(end))groups.set(end,[]);
       groups.get(end).push(item);
     });
-    var times=Array.from(groups.keys()).sort(function(a,b){return order==='desc' ? b-a : a-b;});
+    var times=Array.from(groups.keys()).sort(function(a,b){return a-b;});
     for(var i=0;i<times.length && preview.length<2;i++){
       var group=groups.get(times[i]);
       if(group.length<=2-preview.length){
@@ -74,12 +78,36 @@
     if (end - now <= 7 * DAY) return result('open', '报名中', 'week', '7 天内截止');
     return result('open', '报名中');
   }
-  function compare(a, b, now, order) {
-    var sa=state(a,now), sb=state(b,now), rank={open:0,closed:1};
-    if(sa.kind!==sb.kind) return rank[sa.kind]-rank[sb.kind];
+  // 依次显示 7 天内截止、时间待定、更晚截止、已截止，组内按时间正序。
+  function sortGroup(end, now) {
+    if(!Number.isFinite(end)) return 1;
+    if(end<=now) return 3;
+    return end-now<=7*DAY ? 0 : 2;
+  }
+  function compare(a, b, now) {
+    now = now === undefined ? Date.now() : now;
     var da=cutoff(a), db=cutoff(b);
-    if(!Number.isFinite(da) || !Number.isFinite(db)) return Number.isFinite(da) ? -1 : Number.isFinite(db) ? 1 : 0;
-    return order==='desc' ? db-da : da-db;
+    var groupDiff=sortGroup(da,now)-sortGroup(db,now);
+    if(groupDiff || !Number.isFinite(da)) return groupDiff;
+    return da-db;
+  }
+  function listPage(entries, requestedPage) {
+    var count=Math.ceil(entries.length/PAGE_SIZE);
+    var number=Math.max(1,Math.min(requestedPage,count));
+    var start=(number-1)*PAGE_SIZE;
+    return {number:number,count:count,start:start,items:entries.slice(start,start+PAGE_SIZE)};
+  }
+  function pageShortcuts(count,current) {
+    if(count<=8)return Array.from({length:count},function(_,i){return i+1;});
+    // 保留前两页和末页，中间从当前页起连续显示四页，靠近末页时向前补齐。
+    var start=Math.max(3,Math.min(current || 1,count-4));
+    var end=start+3,numbers=[1,2];
+    // 只差一页时直接显示该页码。
+    if(start>3)numbers.push(start===4 ? 3 : '…');
+    for(var n=start;n<=end;n++)numbers.push(n);
+    if(end<count-1)numbers.push(end===count-2 ? count-1 : '…');
+    numbers.push(count);
+    return numbers;
   }
   function matches(record, filters, now) {
     if(filters.year !== 'all' && record.year !== filters.year) return false;
@@ -116,14 +144,14 @@
     '中国石油大学(北京)克拉玛依校区':'中国石油大学(北京)'
   };
   var api={defaultYear:DEFAULT_YEAR,state:state,compare:compare,matches:matches,cutoff:cutoff,beijingDay:beijingDay,schoolKey:schoolKey,schoolAliases:aliases,beijingClock:beijingClock,countdown:countdown,
-    deadlineDay:deadlineDay,shiftMonth:shiftMonth,calendarDays:calendarDays,preferredMonth:preferredMonth,calendarPreview:calendarPreview};
+    listPage:listPage,pageShortcuts:pageShortcuts,deadlineDay:deadlineDay,shiftMonth:shiftMonth,calendarDays:calendarDays,preferredMonth:preferredMonth,calendarPreview:calendarPreview};
   if(typeof module !== 'undefined' && module.exports) module.exports=api;
   if(!root.document) return;
   var document=root.document, list=document.getElementById('deadline-list'), form=document.getElementById('deadline-filters');
   if(!list || !form) return;
   var siteBase = new URL('../../', document.currentScript.src);
   var get=function(id){return document.getElementById(id);};
-  var yearSel=get('ddl-year'),statusSel=get('ddl-status'),sortSel=get('ddl-sort'),searchInput=get('ddl-search');
+  var yearSel=get('ddl-year'),statusSel=get('ddl-status'),searchInput=get('ddl-search');
   var clockEl=get('ddl-current-time');
   var emptyEl=get('ddl-empty'),clearBtn=get('ddl-clear'),metaEl=get('ddl-meta-checked');
   var data=root.BOLU_DDL, records=data && Array.isArray(data.records) ? data.records : [];
@@ -165,7 +193,10 @@
     time.dateTime=r.deadline;
     return time;
   }
-  var items=records.map(function(record){
+  var items=records.map(function(record){return {record:record,day:deadlineDay(record)};});
+  // 首次翻到所在页时再创建列表行，后续更新倒计时或返回该页时复用。
+  function buildRow(item){
+    var record=item.record;
     var article=el('article','deadline-record'); article.id=record.id;
     var summary=el('div','deadline-summary'), head=el('div','deadline-school');
     var badge=el('span','school-badge'); badge.setAttribute('aria-hidden','true');
@@ -204,20 +235,78 @@
       if(record.applyUrl){var p=el('p');p.appendChild(link('前往报名系统 ↗',record.applyUrl));box.appendChild(p);}
       schoolCopy.appendChild(box);
     }
-    return {record:record,day:deadlineDay(record),el:article,label:label,countdownEl:countdownEl};
-  });
+    item.el=article;
+    item.label=label;
+    item.countdownEl=countdownEl;
+  }
   var recordYears=Array.from(new Set(records.map(function(r){return r.year;}))).sort().reverse();
   var years=Array.from(new Set(recordYears.concat(data && Array.isArray(data.years) ? data.years : [], [DEFAULT_YEAR]))).sort().reverse();
   years.forEach(function(y){var o=el('option',null,y+'('+ (Number(y) + 1) +'年硕士入学)');o.value=y;o.defaultSelected=y===DEFAULT_YEAR;yearSel.appendChild(o);});
   yearSel.value=DEFAULT_YEAR;
   if(metaEl)metaEl.textContent=data && data.checked ? '最近单条核验：'+data.checked : '来源：历史清单整理，核验日期未记录';
   var visibleItems=[], nextBoundary=Infinity;
+  var table=get('ddl-table'),pager=get('ddl-pagination'),currentPage=1,pageCount=0;
+  var pageInput=get('ddl-page'),pageNumbers=get('ddl-page-numbers');
+  var prevPage=get('ddl-page-prev'),nextPage=get('ddl-page-next');
   var listBtn=get('ddl-view-list'),calendarBtn=get('ddl-view-calendar'),calendar=get('ddl-calendar');
   var grid=get('ddl-days');
   var calendarView=new URL(root.location.href).searchParams.get('view')==='calendar';
   var month='',lastFilters='',byDay=new Map(),previews=new Map();
   var dialog=get('ddl-details'),details=get('ddl-details-list'),selection=null,detailRows=[];
   var tones=['urgent','week','','closed'];
+
+  function renderPagination(page,total,automatic) {
+    pager.hidden=page.count<=1;
+    if(pager.hidden)return;
+    if(!automatic || pageCount!==page.count){
+      pageCount=page.count;
+      get('ddl-page-count').textContent=pageCount;
+      pageNumbers.replaceChildren();
+      pageShortcuts(pageCount,page.number).forEach(function(number){
+        if(number==='…'){
+          var gap=el('span','ddl-page-gap',number);
+          gap.setAttribute('aria-hidden','true');
+          pageNumbers.appendChild(gap);
+          return;
+        }
+        var button=el('button',null,number);
+        button.type='button';
+        if(number===page.number)button.setAttribute('aria-current','page');
+        button.setAttribute('aria-label','第 '+number+' 页');
+        button.setAttribute('aria-controls','deadline-list');
+        button.addEventListener('click',function(){goToPage(number);});
+        pageNumbers.appendChild(button);
+      });
+    }
+    // 倒计时跨过状态边界时，保留用户尚未提交的页码。
+    if(!automatic || document.activeElement!==pageInput){
+      pageInput.value=String(page.number);
+      pageInput.setCustomValidity('');
+    }
+    prevPage.disabled=page.number===1;
+    nextPage.disabled=page.number===page.count;
+    get('ddl-page-summary').textContent='第 '+(page.start+1)+'–'+(page.start+page.items.length)+' 条，共 '+total+' 条';
+  }
+  function goToPage(number) {
+    currentPage=number;
+    refresh();
+    table.focus({preventScroll:true});
+    table.scrollIntoView({block:'start'});
+  }
+  prevPage.addEventListener('click',function(){goToPage(currentPage-1);});
+  nextPage.addEventListener('click',function(){goToPage(currentPage+1);});
+  pageInput.addEventListener('input',function(){pageInput.setCustomValidity('');});
+  get('ddl-page-jump').addEventListener('submit',function(event){
+    event.preventDefault();
+    var value=pageInput.value.trim(),number=Number(value);
+    if(!/^\d+$/.test(value) || number<1 || number>pageCount){
+      pageInput.setCustomValidity('请输入 1 到 '+pageCount+' 之间的整数页码');
+      pageInput.reportValidity();
+      pageInput.select();
+      return;
+    }
+    goToPage(number);
+  });
 
   function monthName(key){return key.slice(0,4)+'年'+key.slice(5,7)+'月';}
   function dayName(day){return monthName(day)+day.slice(8)+'日';}
@@ -241,19 +330,18 @@
     var label=date+'，查看全部 '+entries.length+' 条截止信息';
     var all=dialogButton('ddl-day-open',null,label,day);
     var count=el('span','ddl-day-count',entries.length+' 条');
-    // 移动端一格只显示一个数量标记，同日多项按最紧急的状态着色，与排序方向无关。
+    // 移动端一格只显示一个数量标记，同日多项按最紧急的状态着色。
     count.dataset.tone=tones.find(function(tone){return entries.some(function(it){return it.tone===tone;});});
-    if(!previews.has(day))previews.set(day,calendarPreview(entries,sortSel ? sortSel.value : 'asc'));
+    if(!previews.has(day))previews.set(day,calendarPreview(entries));
     var preview=previews.get(day),remaining=entries.length-preview.length;
     all.appendChild(number);
     if(remaining>0)all.appendChild(el('sub','ddl-more','+'+remaining));
     all.appendChild(count);
     cell.appendChild(all);
     preview.forEach(function(item){
-      var dept=(item.record.dept || '').trim() || '学院/项目未注明';
-      var name=item.record.school+' - '+dept;
-      var chip=dialogButton('ddl-event',item.record.school,name+'，'+date+'截止，'+item.status,day,item);
-      chip.appendChild(el('span','ddl-event-dept',dept));
+      var record=item.record,name=projectName(record);
+      var chip=dialogButton('ddl-event',record.school,name+'，'+date+'截止，'+item.status,day,item);
+      if(record.dept)chip.appendChild(el('span','ddl-event-dept',record.dept));
       chip.title=name;
       chip.dataset.tone=item.tone;
       cell.appendChild(chip);
@@ -369,15 +457,26 @@
       var end=cutoff(it.record),start=instant(it.record.start);
       [end,end-3*DAY,end-7*DAY,start].forEach(function(boundary){if(Number.isFinite(boundary)&&boundary>now)nextBoundary=Math.min(nextBoundary,boundary);});
     });
-    visibleItems=items.filter(function(it){
+    var results=items.filter(function(it){
       return (!calendarView || it.day) && matches(it.record,filters,now);
     });
-    visibleItems.sort(function(a,b){return compare(a.record,b.record,now,sortSel ? sortSel.value : 'asc');});
+    results.sort(function(a,b){return compare(a.record,b.record,now);});
+    // 先对全部结果排序，再对列表分页。日历始终使用所有符合条件的日期。
+    if(calendarView){
+      pager.hidden=true;
+      visibleItems=results;
+    }else{
+      var page=listPage(results,currentPage);
+      currentPage=page.number;
+      visibleItems=page.items;
+      renderPagination(page,results.length,automatic);
+    }
     visibleItems.forEach(function(it){
       var value=state(it.record,now);
       it.tone=value.tone;
       it.status=value.hint || value.label;
       if(calendarView)return;
+      if(!it.el)buildRow(it);
       it.label.textContent=value.label;
       it.el.dataset.tone=value.tone;
       frag.appendChild(it.el);
@@ -386,8 +485,7 @@
     list.replaceChildren(frag);
     listBtn.setAttribute('aria-pressed',String(!calendarView));
     calendarBtn.setAttribute('aria-pressed',String(calendarView));
-    get('ddl-sort-label').textContent=calendarView ? '同日排序' : '时间排序';
-    get('ddl-table').hidden=calendarView;
+    table.hidden=calendarView;
     calendar.hidden=!calendarView || !visible;
     if(calendarView){
       // 倒计时更新或从通知页返回时，筛选结果未变就保留正在阅读的两条。
@@ -402,10 +500,11 @@
     emptyEl.hidden=visible>0;clearBtn.hidden=!items.length;
   }
   form.addEventListener('submit',function(event){event.preventDefault();});
+  function applyFilters(){currentPage=1;refresh();}
   var timer=null;
-  searchInput.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(refresh,120);});
-  form.addEventListener('change',function(event){if(event.target!==searchInput)refresh();});
-  form.addEventListener('reset',function(){setTimeout(function(){yearSel.value=DEFAULT_YEAR;month='';refresh();},0);});
+  searchInput.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(applyFilters,120);});
+  form.addEventListener('change',function(event){if(event.target!==searchInput)applyFilters();});
+  form.addEventListener('reset',function(){setTimeout(function(){yearSel.value=DEFAULT_YEAR;month='';applyFilters();},0);});
   clearBtn.addEventListener('click',function(){form.reset();});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh(true);});
   var lastTick=Date.now();
