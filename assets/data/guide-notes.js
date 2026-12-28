@@ -20,6 +20,15 @@ window.BOLU_GUIDE = {
       "height": 1931
     },
     {
+      "title": "28保研冬令营报名汇总表，持续更新🔥！",
+      "description": "",
+      "cover": "../assets/images/notes/6b1fde.png",
+      "url": "https://www.xiaohongshu.com/explore/6b1fde06000000000401ade7?xsec_token=ABof-Ywm3zA_ds_880I6Fd-Ok5woJyxwBZJR2MxIC0Y-U=&xsec_source=pc_chat",
+      "pinned": false,
+      "width": 1506,
+      "height": 1334
+    },
+    {
       "title": "28届计算机保研冬令营开营提醒交流👗",
       "description": "",
       "cover": "../assets/images/notes/6b058e31000000002501e567.webp",
